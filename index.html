@@ -232,7 +232,7 @@ function zoom(z){chart.style.minWidth='0';chart.style.maxWidth='none';chart.styl
 
 function renderPage(){
  const hash=location.hash.slice(1)
- const next=!hash||hash==='waijia'||hash.startsWith('waijia-ref-')
+ const next=hash==='waijia'||hash.startsWith('waijia-ref-')
  const ref=/^(?:waijia-)?ref-\d+$/.test(hash)
  if(next!==outer){
   outer=next

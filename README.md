@@ -2,7 +2,7 @@
 
 [下载离线包](https://github.com/Jackcarzy/wulin-tree/raw/refs/heads/main/wulin-tree.zip) · [单文件网页](index.html)
 
-解压后用浏览器打开 `index.html`，无需安装依赖。顶部可切换「内家」与「外家」。默认打开外家，也可以在网页地址后加 `#neijia` 或 `#waijia` 直接进入对应的谱。
+解压后用浏览器打开 `index.html`，无需安装依赖。顶部可切换「内家」与「外家」。默认打开内家，也可以在网页地址后加 `#neijia` 或 `#waijia` 直接进入对应的谱。
 
 | 师承谱 | 收录拳种 | 高清图 |
 | --- | --- | --- |
