@@ -3,23 +3,23 @@
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#182732;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}main{max-width:1650px;margin:auto}.scroll{overflow:auto}svg{display:block;width:100%;min-width:1480px}text{fill:#182732} .ser{font-family:"Noto Serif CJK SC",SimSun,serif;font-weight:bold}g[role]{cursor:pointer}g[role]:hover rect,g[role]:focus rect,.on rect{stroke-width:4}button,select{background:white;color:#182732;font:inherit;border:1px solid #b0c4bb;border-radius:6px;padding:6px 12px;cursor:pointer}header{padding:12px 3%;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#f4f7fa}article{padding:16px 3%;background:#fff;line-height:1.85;border-top:1px solid #ccc}a{color:#23688a}h2{margin:0}small{color:#516862}details{margin:20px 3%}li{margin:5px} @media print{header,article,details{display:none}svg{min-width:0} @page{size:A3 portrait;margin:6mm}}
 .works{max-width:62em;margin:12px 0 15px;border-left:3px solid #157461;padding:8px 14px;background:#f4f7fa}.works div{display:flex;gap:12px}.works strong{flex:none;color:#31544a;font-size:.93em;min-width:4em}article h2{font-size:1.36rem}.post{max-width:62em;margin:6px 0 10px}.post b{color:#31544a}.cite{display:inline-block;padding:1px 3px;font-variant-numeric:tabular-nums;text-decoration:none}.cite:hover,.cite:focus{text-decoration:underline}#refs{list-style:none;padding:0;max-width:64em}#refs li{display:flex;gap:.8em;line-height:1.6;margin:0;padding:5px 8px;scroll-margin-top:20vh}#refs span{min-width:3em;text-align:right;font-variant-numeric:tabular-nums;color:#516862}#refs li:target{background:#e6f4ef;box-shadow:inset 3px 0 #157461}summary{cursor:pointer}header{position:sticky;top:0;z-index:2} .scroll{scroll-padding-top:105px}button:disabled{opacity:.45} @media(max-width:600px){header{gap:5px;font-size:14px}button,select{padding:5px 8px}svg{min-width:980px}article{font-size:15px}#pick{max-width:48vw}} article.active{position:fixed;bottom:0;left:0;right:0;max-height:30vh;overflow:auto;z-index:4;box-shadow:0 -4px 20px #183c421a;padding:10px 4%;line-height:1.55}body:has(.active){padding-bottom:31vh}html{scroll-padding:110px 0 32vh}summary{font-weight:bold}#refs li{scroll-margin-top:100px}g[role]{scroll-margin-top:8px}article h2{font-size:1.1rem} @media(max-width:600px){header{font-size:13px}article.active{font-size:14px}#pick{max-width:42vw}}@media print{svg{width:100%;height:auto}} #chart{min-width:1390px}#chart.single{min-width:620px;max-width:1060px;margin:auto}header{justify-content:center}select{max-width:43vw}.scroll{scrollbar-width:thin} #refs li{overflow-wrap:anywhere} @media print{#chart{min-width:0;max-height:397mm}} article:empty{display:none}
 nav{display:flex;background:#e5eeed;border-radius:8px;padding:3px;gap:2px}
-nav a{padding:6px 22px;border-radius:6px;text-decoration:none;color:#254e47;font-weight:600}
-nav a[aria-current]{background:#136955;color:white}
-nav a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #c68130;outline-offset:2px}
+nav button{background:transparent;border:0;padding:6px 22px;border-radius:6px;text-decoration:none;color:#254e47;font-weight:600}
+nav button[aria-current]{background:#136955;color:white}
+nav button:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #c68130;outline-offset:2px}
 body.inner main{max-width:2600px}
 body.inner #chart{min-width:1640px}
 header{border-bottom:1px solid #dce7e5;padding:10px 16px}
 #pick{max-width:240px}
 @media(max-width:640px){
  header{padding:8px;gap:6px;font-size:14px}
- nav a{padding:5px 16px}
+ nav button{padding:5px 16px}
  #pick{max-width:46vw}
  header button,header select{min-height:34px;padding:4px 7px}
  #branch{max-width:30vw}
 }
 @media print{body.inner #chart,body #chart{min-width:0!important;max-height:394mm;width:100%!important}}
 </style><main><header>
-<nav aria-label="选择拳系"><a href="#neijia" id="neijia-tab">内家</a><a href="#waijia" id="waijia-tab">外家</a></nav>
+<nav aria-label="选择拳系"><button type="button" id="neijia-tab" onclick="switchSchool('neijia')">内家</button><button type="button" id="waijia-tab" onclick="switchSchool('waijia')">外家</button></nav>
 <select id="pick" aria-label="选人"></select><button id="up" onclick="ancestry=!ancestry;selectPerson(+pick.value)">追溯师承</button><button onclick="filterGroup(-1)">显示全图</button><button onclick="zoom(.8)">缩小</button><button onclick="zoom(1.25)">放大</button><select id="branch" hidden aria-label="单看拳种" onchange="filterGroup(+this.value)"><option value="-1">全部拳种</option><option value="1">八极拳</option><option value="7">螳螂拳</option><option value="4">洪拳</option><option value="5">蔡李佛拳</option><option value="2">咏春拳</option><option value="6">劈挂拳</option><option value="0">少林拳</option></select></header>
 <div class="scroll"><svg id="chart" role="group" aria-label="武术师承关系" viewBox="0 0 2600 1190" xmlns="http://www.w3.org/2000/svg"></svg></div><article id="info"></article><details><summary>资料索引</summary><ol id="refs"></ol></details></main>
 <script>
@@ -230,8 +230,7 @@ function filterGroup(g){
 
 function zoom(z){chart.style.minWidth='0';chart.style.maxWidth='none';chart.style.width=Math.max(340,Math.min(5400,chart.clientWidth*z))+'px'}
 
-function renderPage(){
- const hash=location.hash.slice(1)
+function renderPage(hash){
  const next=hash==='waijia'||hash.startsWith('waijia-ref-')
  const ref=/^(?:waijia-)?ref-\d+$/.test(hash)
  if(next!==outer){
@@ -260,6 +259,13 @@ document.querySelector('#refs').innerHTML=sources.map(([title,url],i)=>`<li id="
   }
  }
 }
-window.addEventListener('hashchange',renderPage)
-renderPage()
+function switchSchool(school){
+ if(location.hash) {
+  try { history.replaceState(null,'',location.href.split('#')[0]) } catch {}
+ }
+ renderPage(school)
+}
+window.addEventListener('hashchange',()=>renderPage(location.hash.slice(1)))
+window.addEventListener('pageshow',event=>{if(event.persisted)switchSchool('neijia')})
+switchSchool('neijia')
 </script></html>
